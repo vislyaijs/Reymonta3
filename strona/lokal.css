@@ -1,0 +1,213 @@
+/* Jedna powierzchnia dla renderu, wyboru rzutu i danych. */
+:root{--studio:#dddbd8}
+html:has(body.flatMode),body.flatMode{background:var(--studio);scrollbar-width:none}
+html:has(body.flatMode)::-webkit-scrollbar,body.flatMode::-webkit-scrollbar{display:none}
+body.flatMode{--paper:var(--studio);--sub:#434b46;--row:clamp(54px,7.2svh,85px);--bottom-gap:clamp(13px,2.1svh,30px)}
+body.flatMode #head{background:var(--studio);border:0;box-shadow:none}
+body.flatMode footer{display:none}
+.flatMode .detail{padding-block:0 var(--bottom-gap);max-width:2300px;min-height:calc(100dvh - var(--head));background:none}
+.flatNav{display:flex;align-items:center;justify-content:space-between;min-height:var(--row);gap:10px 24px}
+.flatNav .crumbs{font-size:13px;letter-spacing:-.01em}
+.flatNav .viewTop{gap:26px;margin:0}
+.flatNav .segment{background:none;gap:20px;padding:0}
+.flatNav .segment button{background:none;border:none;padding:10px 0;color:#505654;font-weight:475;letter-spacing:-.015em}
+.flatNav .segment button:hover,.flatNav .segment button.on{color:var(--ink)}
+.flatNav .segment button.on{font-weight:655}
+.flatNav .segment button:before{content:'';display:inline-block;width:7px;height:7px;margin:0 7px 2px 0}
+.flatNav .segment button.on:before{background:#b5411a}
+.flatMode .detailLayout{align-items:center;grid-template-columns:minmax(0,1fr) clamp(292px,24.5vw,456px);gap:clamp(27px,4.2vw,108px);min-height:calc(100dvh - var(--head) - var(--row) - var(--bottom-gap))}
+.flatVisual{position:sticky;top:var(--head);align-self:center;min-width:0;margin-inline:-2.1vw -1vw}
+.flatMode #viewer{height:calc(100dvh - var(--head) - var(--row) - var(--bottom-gap));min-height:320px;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.flatMode #viewer.full{position:fixed;inset:0;min-height:0;height:100dvh;background:var(--studio);z-index:45}
+.flatMode.noScroll #head{visibility:hidden}
+.flatMode .flatVisual:has(#viewer.full){z-index:45}
+.flatMode #touch{touch-action:pinch-zoom;display:grid;place-items:center;container-type:size}
+.flatMode #viewer .rotationImage{position:static;display:block;width:min(100%,125cqh);height:auto;max-height:100%;aspect-ratio:5/4;object-fit:contain;user-select:none;
+ --edge-x:linear-gradient(to right,transparent,#0003 1.2%,#000b 3.5%,#000 5.5%,#000 94.5%,#000b 96.5%,#0003 98.8%,transparent);
+ --edge-y:linear-gradient(to bottom,transparent,#0002 1%,#000c 3.3%,#000 4.65%,#000 95.35%,#000c 96.7%,#0002 99%,transparent);
+ -webkit-mask-image:var(--edge-x),var(--edge-y);-webkit-mask-composite:source-in;
+ mask-image:var(--edge-x),var(--edge-y);mask-composite:intersect}
+.flatMode #model{inset:0;width:100%;height:100%}
+.flatMode #viewer.twoD .plan{padding:clamp(14px,3vw,60px)}
+.flatMode .viewBadge,.flatMode .viewActions,.flatMode .flatPlay,.flatMode .viewHelp,.flatMode #prev,.flatMode #next{position:absolute;z-index:1;display:flex;align-items:center}
+.flatMode .viewBadge{left:2.1vw;top:14px;font-size:13px;font-weight:530;letter-spacing:-.02em;color:var(--sub);padding:0;background:transparent;pointer-events:none}
+.flatMode .viewActions{top:3px;right:1vw;flex-direction:row;gap:3px}
+.flatMode .flatPlay{left:calc(2.1vw - 9px);bottom:3px;gap:3px}
+.flatMode #viewer .round,.flatMode .meta .round{background:transparent;box-shadow:none;border:0;color:var(--ink);width:41px;height:41px;justify-content:center;transition:transform .23s,color .23s}
+.flatMode #viewer .round:hover,.flatMode .meta .round:hover{color:#953a1a;transform:scale(1.09)}
+.flatMode #viewer .round[aria-pressed=true],.flatMode .meta .star[aria-pressed=true]{color:#a63a16}
+.flatMode .meta .star[aria-pressed=true] svg{fill:currentColor}
+.flatMode #viewer #prev,.flatMode #viewer #next{top:calc(50% - 23px);width:45px;height:46px}
+.flatMode #prev{left:0}.flatMode #next{right:0}
+.flatMode #prev svg:not(.plan),.flatMode #next svg:not(.plan){width:29px;height:29px;stroke-width:1.35}
+.flatMode #viewer.full .viewActions{right:var(--pad);top:22px}
+.flatMode #viewer.full .viewBadge{left:var(--pad);top:33px}
+.flatMode #viewer.full .flatPlay{left:var(--pad);bottom:22px}
+.flatMode .viewHelp{pointer-events:none;bottom:15px;left:50%;gap:8px;color:var(--sub);font-size:13px;letter-spacing:-.015em}
+.flatMode #viewer.full .viewHelp{bottom:34px}
+.flatMode .viewHelp svg:not(.plan){width:17px;height:17px}
+.flatMode .surface:focus-visible{outline:none}
+.flatMode .surface:focus-visible~.viewHelp{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.flatMode .meta{min-width:0;padding:10px 0 16px}
+.flatCaption,.flatTitle,.flatSize,.flatBack{display:flex;align-items:center;gap:16px}
+.flatCaption{justify-content:space-between}
+.flatCaption .kicker{color:#444b46;font-size:11px;gap:10px;letter-spacing:.11em}
+.flatCaption .kicker:before{background:#b5411a;width:8px;height:8px}
+.flatTitle{gap:clamp(14px,1.5vw,34px);margin:clamp(6px,1.65svh,27px) 0 0;flex-wrap:wrap}
+.flatTitle h1{font-size:clamp(66px,min(7.5vw,11.8svh),144px);font-weight:510;line-height:1;letter-spacing:-.085em;margin-left:-.05em}
+.flatTitle h1 i{width:.105em;height:.105em;background:#b5411a;display:inline-block;margin-left:.06em}
+.flatAlt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.flatTitle .tag{font-size:13px;gap:6px;max-width:14ch;line-height:1.28}
+.flatSize{flex-wrap:wrap;gap:5px 16px;align-items:baseline;margin:clamp(14px,2.2svh,35px) 0 0}
+.flatMode .meta h2{margin:0;font-size:clamp(30px,min(2.85vw,4.4svh),53px);font-weight:500;letter-spacing:-.06em;line-height:1.12}
+.flatSize p{font-size:clamp(15px,1.14vw,20px)}
+.flatMode .price{border:0;margin:clamp(13px,2.2svh,32px) 0 clamp(19px,3.8svh,54px);padding:0;gap:5px}
+.flatMode .price b{font-size:clamp(21px,1.9vw,34px);font-weight:550;letter-spacing:-.04em}
+.flatMode .meta small{font-size:12px;line-height:1.44}
+.flatDemo button{font-weight:600;margin-left:4px;color:#7a2c15}
+.flatDemo button:hover{text-decoration:underline}
+.flatRooms h3{margin:0;font-weight:580;font-size:16px;letter-spacing:-.03em}
+.flatMode #rooms{margin:9px 0 11px}
+.flatMode #rooms div{padding:clamp(3px,.54svh,8px) 0;border:none;font-size:clamp(14px,1.04vw,18px)}
+.flatMode #rooms b{font-weight:525}
+.flatMode #meterNote{display:block;max-width:43ch}
+.flatBack{font-size:14px;font-weight:560;width:fit-content;margin-top:clamp(18px,3.5svh,50px);gap:9px;color:var(--ink)}
+.flatBack svg:last-child{width:16px;transition:transform .22s}
+.flatBack:hover svg:last-child{transform:translate(3px,-3px)}
+@media(max-height:768px) and (min-width:881px){
+ .flatMode .meta{padding-block:0 8px}
+ .flatTitle{margin-top:0}.flatTitle h1{font-size:clamp(51px,10svh,76px)}
+ .flatSize{margin-top:12px}.flatMode .price{margin:12px 0 19px}
+ .flatMode #rooms div{padding-block:3px}.flatMode #rooms{margin:6px 0}
+ .flatBack{margin-top:15px}
+}
+@media(max-width:1060px) and (min-width:881px){
+ .flatMode .detailLayout{gap:26px;grid-template-columns:minmax(0,1fr) 278px}
+ .flatTitle h1{font-size:65px}.flatMode .viewHelp{font-size:12px;bottom:58px}
+ .flatMode .flatPlay{left:calc(50% - 44px)}
+}
+@media(max-width:880px){
+ .flatMode .detailLayout{grid-template-columns:1fr;gap:20px;align-items:start;min-height:0}
+ .flatMode .detail{padding:0 var(--pad) 44px}
+ .flatNav{flex-wrap:wrap;gap:7px 20px;margin-block:4px 12px}
+ .flatNav .crumbs{font-size:12px}
+ .flatNav .viewTop,.flatNav .segment{gap:13px}
+ .flatNav .segment button{font-size:13px;padding-block:6px}
+ .flatNav .segment button:before{width:6px;height:6px;margin-right:5px}
+ .flatVisual{position:relative;top:auto;margin:0 calc(-1 * var(--pad))}
+ .flatMode #viewer:not(.full){height:clamp(320px,min(calc(80vw + 76px),56svh),610px)}
+ .flatMode #viewer:not(.full) #touch{inset:32px 0 42px}
+ .flatMode #viewer .round{width:37px;height:37px}
+ .flatMode .viewActions,.flatMode #viewer.full .viewActions{top:0;right:calc(var(--pad) - 7px)}
+ .flatMode .viewBadge,.flatMode #viewer.full .viewBadge{top:10px;left:var(--pad);font-size:12px}
+ .flatMode #viewer #prev,.flatMode #viewer #next{bottom:0;top:auto;left:calc(var(--pad) - 5px);height:40px;width:36px}
+ .flatMode #viewer #next{left:auto;right:calc(var(--pad) - 5px)}
+ .flatMode #viewer .flatPlay,.flatMode #viewer.full .flatPlay{left:50%;transform:translateX(-50%);bottom:1px}
+ .flatMode #viewer .viewHelp{display:none}
+ .flatMode .meta{padding:0;max-width:570px;width:100%;justify-self:center}
+ .flatMode .flatTitle{margin:3px 0}.flatTitle h1{font-size:clamp(56px,12vw,80px)}
+ .flatMode .flatSize{margin-top:12px}
+ .flatMode .price{margin:13px 0 26px}
+ .flatBack{margin-top:22px}
+ .flatMode #rooms div{font-size:15px;padding-block:6px}
+}
+@media(max-width:620px){
+ .flatNav{padding-block:7px 0;margin-bottom:7px}
+ .flatNav .viewTop{width:100%;justify-content:space-between}
+ .flatMode #viewer:not(.full){height:clamp(313px,calc(80vw + 76px),520px)}
+ .flatMode .detailLayout{gap:12px}
+ .flatMode .meta .round{width:36px;height:36px}
+ .flatSize p{font-size:15px}
+}
+@media(pointer:coarse){.flatMode #viewer #hover{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ .flatMode #viewer:not(.full){min-height:250px;height:calc(100dvh - var(--head) - 60px)}
+ .flatMode .viewHelp{display:none}
+ .flatMode .flatVisual{align-self:start}
+}
+
+
+.orbitMark{white-space:nowrap}
+
+/* Umeblowany rzut pionowy. Wygaszenie obejmuje wyłącznie margines tła. */
+.flatMode .topFrame{position:absolute;inset:42px 0 6px;container-type:size;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.flatMode .planImage{display:block;width:min(100%,calc(100cqh * var(--planAspect)));height:auto;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-select:none;
+ --fadeX:linear-gradient(to right,transparent,#0004 1%,#000c 2.8%,black 4%,black 96%,#000c 97.2%,#0004 99%,transparent);
+ --fadeY:linear-gradient(to bottom,transparent,#0004 1%,#000c 2.8%,black 4%,black 96%,#000c 97.2%,#0004 99%,transparent);
+ -webkit-mask-image:var(--fadeX),var(--fadeY);-webkit-mask-composite:source-in;
+ mask-image:var(--fadeX),var(--fadeY);mask-composite:intersect}
+.flatMode #viewer.furnishedPlan.full .topFrame{inset:0}
+.flatMode #viewer.furnishedPlan.full .planImage{cursor:zoom-out}
+.flatMode #viewer.furnishedPlan.full .viewActions{top:8px;right:10px}
+@media(max-width:880px){
+ .flatMode #viewer.furnishedPlan:not(.full){min-height:0;height:clamp(235px,calc(100vw / var(--planAspect) + 40px),72svh)}
+ .flatMode #viewer.furnishedPlan:not(.full) .topFrame{inset:39px 0 0}
+ .flatMode #viewer.furnishedPlan.full .topFrame{inset:35px 0 0}
+ .flatMode #viewer.furnishedPlan.full .viewActions{top:0;right:calc(var(--pad) - 7px)}
+}
+
+/* Mieszkania dwupoziomowe. Wspólna skala i ten sam azymut. */
+.flatMode .duplex #rooms h3{margin:17px 0 7px}
+.flatMode .duplex .flatTitle{margin-top:5px}
+.flatMode .duplex .price{margin-block:12px 20px}
+.flatMode .duplex #rooms div{padding-block:3px}
+.flatMode .duplex .flatBack{margin-top:18px}
+.flatMode .duplex .flatSize{margin-top:12px}
+.flatMode .duplex .levelChoice{gap:17px}
+.flatMode .duplex .flatNav .viewTop{gap:clamp(22px,3vw,54px)}
+.flatMode #viewer.paired #touch{inset:50px 27px 55px}
+.flatMode #viewer.paired .topFrame{inset:48px 0 20px}
+.flatMode #viewer.paired.full #touch,.flatMode #viewer.paired.full .topFrame{inset:70px 3.3vw}
+.flatMode .levelPair{
+ --labels:42px;
+ display:grid;grid-template-columns:minmax(0,var(--lower)) minmax(0,var(--upper));
+ grid-template-rows:minmax(0,1fr) var(--labels);align-items:center;justify-items:center;
+ width:min(100%,calc((100cqh - var(--labels)) * var(--fit)));
+ height:min(100%,calc(100cqw / var(--fit) + var(--labels)));
+}
+.flatMode #viewer.paired .levelPair img{display:block;width:100%;height:auto;max-height:100%;min-width:0;min-height:0;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.flatMode .levelLabel{display:flex;align-items:center;gap:10px;font-weight:545;font-size:clamp(13px,1vw,17px);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.flatMode .levelLabel i{font-size:.77em;font-weight:620;font-style:normal;letter-spacing:.045em;color:#99401e}
+.flatMode .paired .viewHelp{left:54%}
+@media(min-width:881px){
+ .flatMode .duplex .detailLayout{gap:clamp(23px,2.4vw,70px)}
+ .flatMode .duplex .flatVisual{margin-inline:-2.2vw -1vw}
+ .flatMode .duplex .flatNav{flex-wrap:wrap}
+ .flatMode .duplex .viewTop{font-size:clamp(13px,1vw,17px)}
+}
+@media(max-width:880px){
+ .flatMode .duplex .flatNav{row-gap:7px}
+ .flatMode .duplex .flatNav .viewTop{gap:12px 18px}
+ .flatMode .duplex .levelChoice{gap:13px}
+ .flatMode #viewer.paired:not(.full){min-height:0;height:clamp(250px,calc(44vw + 118px),560px)}
+ .flatMode #viewer.paired:not(.full) #touch,.flatMode #viewer.paired.full #touch{inset:38px 0 44px}
+ .flatMode #viewer.paired.furnishedPlan:not(.full){height:clamp(265px,calc(100vw / var(--pairAspect,1.4) + 84px),68svh)}
+ .flatMode #viewer.paired.furnishedPlan .topFrame,.flatMode #viewer.paired.furnishedPlan.full .topFrame{inset:40px 10px 0}
+ .flatMode .levelPair{--labels:34px}
+ .flatMode .levelLabel{gap:6px;font-size:13px}
+}
+@media(max-width:520px){
+ .flatMode .duplex .flatNav .viewTop{gap:3px}
+ .flatMode .duplex .levelChoice{gap:13px;justify-content:space-between;width:100%}
+ .flatMode .duplex .viewTop>.segment:first-child{margin-left:auto}
+ .flatMode .duplex .flatNav .crumbs{max-width:100%}
+ .flatMode .duplex .flatNav .viewTop .segment:first-child{gap:12px}
+ .flatMode .duplex .flatNav .segment button{font-size:13px}
+ .flatMode .levelLabel{font-size:12px}
+}
+@media(max-width:360px){.flatMode .levelLabel i{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ .flatMode #viewer.paired:not(.full){min-height:238px;height:calc(100dvh - var(--head) - 48px)}
+}
+
+.flatMode #viewer.paired.orbit48 .levelPair img{aspect-ratio:1.13;height:auto;object-fit:cover}
+.flatMode #viewer.paired.orbit48 .levelPair{
+ --padPair:clamp(7px,1.8vw,33px);--fitPair:calc(var(--fit) * 1.13 / 1.25);
+ row-gap:var(--padPair);
+ width:min(100%,calc((100cqh - var(--labels) - var(--padPair)) * var(--fitPair)));
+ height:min(100%,calc(100cqw / var(--fitPair) + var(--labels) + var(--padPair)))
+}
+@media(min-width:373px) and (max-width:620px){
+ .flatMode .duplex .flatNav .viewTop{display:contents}
+ .flatMode .duplex .levelChoice{order:2;width:100%;justify-content:space-between}
+}

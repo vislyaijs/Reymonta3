@@ -1,0 +1,40 @@
+/* Trzy ujęcia 4:3. Pozycja zdjęcia pozostaje stała w czasie przejścia. */
+.v2 #pictures img[src$="/01.avif"]{object-position:58% 55%}
+.v2 #pictures img[src$="/02.avif"]{object-position:50% 49%}
+.v2 #pictures img[src$="/03.avif"]{object-position:58% 54%}
+.v2 .hero:after{background:linear-gradient(180deg,#0d181b87,transparent 23%,transparent 42%,#0b15165e 68%,#071210d6),linear-gradient(38deg,#111e1dc2,transparent 57%)}
+.v2 .heroCopy{margin-bottom:calc(var(--bottom) + clamp(136px,16.3svh,200px))}
+.v2 .hero h1{font-size:clamp(84px,9vw,180px);margin:10px 0 17px -.055em}
+.v2 .filmstrip{gap:12px}
+.v2 .filmstrip button{width:clamp(88px,8.35vw,158px);aspect-ratio:1.55}
+.v2 .filmstrip img{opacity:.68}
+.v2 .filmstrip button[aria-pressed=true] img,.v2 .filmstrip button:hover img{opacity:1}
+.v2 #caption{width:auto;font-size:14px}
+@media(min-width:881px) and (max-width:1180px){
+ .v2 #caption{display:block;font-size:13px}
+}
+@media(max-width:880px){
+ .v2 .heroCopy{gap:22px;margin-bottom:calc(var(--bottom) + 116px)}
+ .v2 .filmstrip{gap:8px}
+ .v2 .hero h1{font-size:14.5vw}
+ .v2 .hero:after{background:linear-gradient(180deg,#0e181a8a,transparent 26%,#0b161600 42%,#0a1618ae 71%,#0a1515df)}
+ .v2 #pictures img[src$="/01.avif"]{object-position:72% 50%}
+ .v2 #pictures img[src$="/02.avif"]{object-position:48% 50%}
+ .v2 #pictures img[src$="/03.avif"]{object-position:61% 50%}
+}
+@media(max-width:620px){
+ .v2 .heroCopy{margin-bottom:calc(var(--bottom) + clamp(147px,21vw,172px));gap:18px}
+ .v2 .hero h1{font-size:17.2vw;margin-block:12px 14px}
+ .v2 .filmstrip button{width:100%;aspect-ratio:1.9}
+ .v2 .filmstrip{max-width:385px}
+ .v2 #caption{font-size:11px}
+ .v2 .heroBase{padding-top:12px;gap:12px}
+ .v2 #pictures img[src$="/01.avif"]{object-position:76% 50%}
+ .v2 #pictures img[src$="/03.avif"]{object-position:53% 50%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .v2 .heroCopy{margin-bottom:100px;gap:12px}
+ .v2 .hero h1{font-size:10vw;margin:6px 0 9px}
+ .v2 .filmstrip button{width:9vw}
+ .v2 #caption{display:none}
+}
